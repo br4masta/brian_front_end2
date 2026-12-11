@@ -423,6 +423,9 @@ function fetchPortfolio(filterCategory, page = 1, limit = currentLimit) {
     const observer = new QueryObserver(queryClient, {
         queryKey: queryKey,
         queryFn: () => createQueryFetcher(url.toString()),
+        staleTime: 0, // Data langsung dianggap basi (stale) begitu diterima
+        gcTime: 0,    // Langsung hapus data dari cache saat komponen tidak aktif (gunakan cacheTime: 0 untuk v4)
+        retry: 3,
     });
 
     const unsubscribe = observer.subscribe((result) => {
